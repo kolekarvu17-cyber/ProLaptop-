@@ -1,15 +1,16 @@
-const menuBtn = document.getElementById("menu-btn");
-const mobileMenu = document.getElementById("mobile-menu");
-const icon = menuBtn.querySelector("i");
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
 
-menuBtn.addEventListener("click", () => {
-  mobileMenu.classList.toggle("hidden");
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isHidden));
+  });
 
-  if (mobileMenu.classList.contains("hidden")) {
-    icon.classList.remove("fa-xmark");
-    icon.classList.add("fa-bars");
-  } else {
-    icon.classList.remove("fa-bars");
-    icon.classList.add("fa-xmark");
-  }
-});
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
